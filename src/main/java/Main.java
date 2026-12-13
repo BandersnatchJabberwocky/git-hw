@@ -1,9 +1,13 @@
 package main.java;
 
+import java.util.Arrays;
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
         task14();
         task15();
+        task17();
     }
 
     public static void task14() {
@@ -86,6 +90,52 @@ public class Main {
         }
 
         System.out.printf("Итого к оплате: %f%n", total);
+
+        System.out.println();
+    }
+
+    public static void task17() {
+        // 1. Найти первое число от 10, кратное 7, пропуская чётные
+        int found = -1;
+        for (int n = 10; n <= 1000; n++) {
+            if (n % 2 == 0) continue;
+            if (n % 7 == 0) { found = n; break; }
+        }
+        System.out.println("Первое нечётное число от 10, кратное 7: " + found);
+
+        // 2. Заполнить массив из 10 случайных чисел 1..100
+        Random rand = new Random();
+        int[] arr = new int[10];
+        for (int i = 0; i < arr.length; i++) arr[i] = rand.nextInt(100) + 1;
+        // Вывести массив
+        System.out.println("Исходный массив: " + Arrays.toString(arr));
+
+        // Найти сумму, среднее, максимум, минимум. Посчитать количество чётных и нечётных
+        int sum = 0, max = arr[0], min = arr[0], even = 0, odd = 0;
+        for (int x : arr) {
+            sum += x;
+            if (x > max) max = x;
+            if (x < min) min = x;
+            if (x % 2 == 0) even++; else odd++;
+        }
+        double avg = (double) sum / arr.length;
+
+        System.out.println("Сумма:      " + sum);
+        System.out.println ("Среднее:   " + avg);
+        System.out.println("Максимум:   " + max);
+        System.out.println("Минимум:    " + min);
+        System.out.println("Чётных:     " + even + ", Нечётных: " + odd);
+
+        // Развернуть массив и вывести его.
+        int[] reversed = new int[arr.length];
+        for (int i = 0; i < arr.length; i++)
+            reversed[i] = arr[arr.length - 1 - i];
+        System.out.println("Развёрнутый:   " + Arrays.toString(reversed));
+
+        // Сортировать и вывести отсортированный массив.
+        int[] sorted = arr.clone();
+        Arrays.sort(sorted);
+        System.out.println("Отсортированный: " + Arrays.toString(sorted));
 
         System.out.println();
     }
