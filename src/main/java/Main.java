@@ -9,6 +9,7 @@ public class Main {
         task15();
         task17();
         task18();
+        task19();
     }
 
     public static void task14() {
@@ -150,5 +151,27 @@ public class Main {
         System.out.println("sum(2, 3)          = " + sum(2, 3));
         System.out.println("sum(2, 3, 4)       = " + sum(2, 3, 4));
         System.out.println("sum(2, 3, 4, 5)    = " + sum(2, 3, 4, 5));
+
+        System.out.println();
+    }
+
+    public static void task19() {
+        // Создать тестовые классы с разными уровнями доступа и продемонстрировать их работу
+        EncDemo encDemo = new EncDemo();
+        encDemo.publicMethod();       // public - доступен везде
+        encDemo.packageMethod();      // package-private - тот же пакет
+        // encDemo.privateMethod();   // ошибка компиляции
+        encDemo.callPrivate();        // через public-метод-«обёртку»
+
+        EncDemo1 encDemo1 = new EncDemo1();
+        encDemo1.accessProtected();     // protected - из наследника
+
+        System.out.println("Поля:");
+        System.out.println("publicField    = " + encDemo.publicField);
+        System.out.println("packageField   = " + encDemo.packageField);
+        // System.out.println(encDemo.protectedField);   // не наследник
+        // System.out.println(encDemo.privateField);     // private
+
+        System.out.println();
     }
 }
