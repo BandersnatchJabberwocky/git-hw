@@ -1,5 +1,6 @@
 package main.java;
 
+import main.java.calculator.SafeCalculator;
 import main.java.vehicle.Car;
 import main.java.vehicle.Loadable;
 import main.java.vehicle.Refuelable;
@@ -17,6 +18,7 @@ public class Main {
         task18();
         task19();
         task20_21();
+        task23();
     }
 
     public static void task14() {
@@ -245,6 +247,13 @@ public class Main {
             System.out.println(v.getInfo());
             System.out.println("---");
         }
+
+        System.out.println();
+    }
+
+    // Написать калькулятор, который корректно обрабатывает все возможные ошибки: деление на ноль, неверный ввод, переполнение.
+    public static void task23() {
+        SafeCalculator.start();
 
         System.out.println();
     }
