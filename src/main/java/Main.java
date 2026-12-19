@@ -8,6 +8,7 @@ public class Main {
         task14();
         task15();
         task17();
+        task18();
     }
 
     public static void task14() {
@@ -138,5 +139,16 @@ public class Main {
         System.out.println("Отсортированный: " + Arrays.toString(sorted));
 
         System.out.println();
+    }
+
+    // Перегрузить метод sum для двух, трёх и четырёх чисел
+    public static int sum(int a, int b)            { return a + b; }
+    public static int sum(int a, int b, int c)     { return a + b + c; }
+    public static int sum(int a, int b, int c, int d) { return a + b + c + d; }
+
+    public static void task18() {
+        System.out.println("sum(2, 3)          = " + sum(2, 3));
+        System.out.println("sum(2, 3, 4)       = " + sum(2, 3, 4));
+        System.out.println("sum(2, 3, 4, 5)    = " + sum(2, 3, 4, 5));
     }
 }
