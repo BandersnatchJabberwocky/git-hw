@@ -1,5 +1,11 @@
 package main.java;
 
+import main.java.vehicle.Car;
+import main.java.vehicle.Loadable;
+import main.java.vehicle.Refuelable;
+import main.java.vehicle.Truck;
+import main.java.vehicle.Vehicle;
+
 import java.util.Arrays;
 import java.util.Random;
 
@@ -10,6 +16,7 @@ public class Main {
         task17();
         task18();
         task19();
+        task20_21();
     }
 
     public static void task14() {
@@ -50,13 +57,13 @@ public class Main {
 
     public static void task15() {
         // 1. Объявить все 8 примитивных типов и вывести их значения
-        byte    b = 127;          // 1 байт,  -128..127
-        short   s = 32000;        // 2 байта, -32768..32767
-        int     i = 2_000_000;    // 4 байта
-        long    l = 9_000_000_000L; // 8 байт
-        float   f = 3.14f;        // 4 байта
-        double  d = 3.1415926535; // 8 байт
-        char    c = 'A';          // 2 байта
+        byte b = 127;          // 1 байт,  -128..127
+        short s = 32000;        // 2 байта, -32768..32767
+        int i = 2_000_000;    // 4 байта
+        long l = 9_000_000_000L; // 8 байт
+        float f = 3.14f;        // 4 байта
+        double d = 3.1415926535; // 8 байт
+        char c = 'A';          // 2 байта
         boolean flag = true;      // true / false
 
         System.out.println("byte    = " + b);
@@ -79,9 +86,9 @@ public class Main {
         System.out.printf("Площадь круга: %f%n", area);
 
         // 3. Подсчитать стоимость с использованием констант
-        final double PRICE_PER_KG      = 250.50;
-        final double DISCOUNT          = 0.10;
-        final int    MIN_KG_FOR_DISCOUNT = 10;
+        final double PRICE_PER_KG = 250.50;
+        final double DISCOUNT = 0.10;
+        final int MIN_KG_FOR_DISCOUNT = 10;
         // Входные данные
         double kg = 12;
         // Расчёт
@@ -101,7 +108,10 @@ public class Main {
         int found = -1;
         for (int n = 10; n <= 1000; n++) {
             if (n % 2 == 0) continue;
-            if (n % 7 == 0) { found = n; break; }
+            if (n % 7 == 0) {
+                found = n;
+                break;
+            }
         }
         System.out.println("Первое нечётное число от 10, кратное 7: " + found);
 
@@ -118,12 +128,13 @@ public class Main {
             sum += x;
             if (x > max) max = x;
             if (x < min) min = x;
-            if (x % 2 == 0) even++; else odd++;
+            if (x % 2 == 0) even++;
+            else odd++;
         }
         double avg = (double) sum / arr.length;
 
         System.out.println("Сумма:      " + sum);
-        System.out.println ("Среднее:   " + avg);
+        System.out.println("Среднее:   " + avg);
         System.out.println("Максимум:   " + max);
         System.out.println("Минимум:    " + min);
         System.out.println("Чётных:     " + even + ", Нечётных: " + odd);
@@ -143,9 +154,17 @@ public class Main {
     }
 
     // Перегрузить метод sum для двух, трёх и четырёх чисел
-    public static int sum(int a, int b)            { return a + b; }
-    public static int sum(int a, int b, int c)     { return a + b + c; }
-    public static int sum(int a, int b, int c, int d) { return a + b + c + d; }
+    public static int sum(int a, int b) {
+        return a + b;
+    }
+
+    public static int sum(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static int sum(int a, int b, int c, int d) {
+        return a + b + c + d;
+    }
 
     public static void task18() {
         System.out.println("sum(2, 3)          = " + sum(2, 3));
@@ -171,6 +190,61 @@ public class Main {
         System.out.println("packageField   = " + encDemo.packageField);
         // System.out.println(encDemo.protectedField);   // не наследник
         // System.out.println(encDemo.privateField);     // private
+
+        System.out.println();
+    }
+
+    /* Создать иерархию классов:
+    text
+    Vehicle (родитель)
+       ├── Car
+       └── Truck
+    */
+    // Добавить абстрактные классы и интерфейсы к созданному в ДЗ с транспортом проекту
+    public static void task20_21() {
+        // Vehicle vehicle = new Vehicle("Toyota Camry", 2021);     // Абстрактный класс нельзя инициализировать
+
+        Object[] fleet = {  // Класс Object от которого наследуются все классы в Java, поэтому в массив Object[] можно записать любой объект
+                new Car("Toyota Camry", 2021),
+                new Truck("Volvo FH", 2018, 20000)
+        };
+
+        for (Object o : fleet) {
+            System.out.println(o.toString());   // Метод .toString() класса Object (без переопределения для каждого объекта выводит его полное имя)
+
+            // Также важны методы Object .hashCode() и .equals(), правильное переопределение которых позволяет эффективно сравнивать объекты между собой
+
+            // Объект класса Object можно явно приводить к нижестоящим по иерархии классам, вплоть до класса от которого он изначально создавался
+            if (o instanceof Vehicle v) {       // Проверка является ли объект экземпляром класса Vehicle и явное приведение к нему (Java 16)
+                System.out.println(v.getInfo());
+                v.move();
+                System.out.printf("Расход топлива: %.2f л/100км%n", v.fuelConsumption());
+                System.out.println(v.getInfo());
+            }
+
+            if (o instanceof Refuelable r) {    // Проверка имплементирует ли объект интерфейс Refuelable и явное приведение к нему (Java 16)
+                r.refuel(25);
+            }
+
+            if (o instanceof Loadable l) {      // Проверка имплементирует ли объект интерфейс Loadable и явное приведение к нему (Java 16)
+                System.out.println("Макс. груз: " + l.getMaxLoad() + " кг");
+                l.load(21000);
+                l.load(20000);
+            }
+
+            if (o instanceof Car c) {           // Проверка является ли объект экземпляром класса Car и явное приведение к нему (Java 16)
+                c.carryPassengers(4);
+            }
+
+            Vehicle v = (Vehicle) o;            // Явное приведение объекта к классу Vehicle без проверки
+            System.out.println(v.getInfo());
+            v.move();
+            System.out.println(v.getInfo());
+            v.move();
+            System.out.printf("Расход топлива: %.2f л/100км%n", v.fuelConsumption());
+            System.out.println(v.getInfo());
+            System.out.println("---");
+        }
 
         System.out.println();
     }
