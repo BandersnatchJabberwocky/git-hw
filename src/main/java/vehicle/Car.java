@@ -4,10 +4,17 @@ package main.java.vehicle;
  * Класс-наследник Vehicle (Легковая машина).
  */
 public class Car extends Vehicle implements Refuelable {
+    private final FuelType fuelType;
     private int passengers;
 
     public Car(String brand, int year) {
-        super(brand, year);
+        super(brand, year, VehicleType.CAR);
+        this.fuelType = FuelType.PETROL;
+    }
+
+    public Car(String brand, int year, FuelType fuelType) {
+        super(brand, year, VehicleType.CAR);
+        this.fuelType = fuelType;
     }
 
     @Override
@@ -32,8 +39,8 @@ public class Car extends Vehicle implements Refuelable {
     }
 
     @Override
-    public double getFuelLevel() {
-        return fuelLevel;
+    public FuelType getFuelType() {
+        return fuelType;
     }
 
     public void carryPassengers(int n) {

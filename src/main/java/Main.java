@@ -2,10 +2,13 @@ package main.java;
 
 import main.java.calculator.SafeCalculator;
 import main.java.vehicle.Car;
+import main.java.vehicle.FuelType;
+import main.java.vehicle.Garage;
 import main.java.vehicle.Loadable;
 import main.java.vehicle.Refuelable;
 import main.java.vehicle.Truck;
 import main.java.vehicle.Vehicle;
+import main.java.vehicle.VehicleType;
 
 import java.util.Arrays;
 import java.util.Random;
@@ -18,6 +21,7 @@ public class Main {
         task18();
         task19();
         task20_21();
+        task22();
         task23();
     }
 
@@ -234,7 +238,7 @@ public class Main {
         };
 
         for (Object o : fleet) {
-            System.out.println(o.toString());   // Метод .toString() класса Object (без переопределения для каждого объекта выводит его полное имя)
+            System.out.println(o);   // Метод .toString() класса Object (без переопределения для каждого объекта выводит его полное имя)
 
             // Также важны методы Object .hashCode() и .equals(), правильное переопределение которых позволяет эффективно сравнивать объекты между собой
 
@@ -269,6 +273,52 @@ public class Main {
             System.out.println(v.getInfo());
             System.out.println("---");
         }
+
+        System.out.println();
+    }
+
+    /**
+     * Добавить использование енамов и дженериков к проекту с транспортом.
+     */
+    public static void task22() {
+        // Enum-утилиты
+        System.out.println("Типы ТС:");
+        for (VehicleType t : VehicleType.values()) {
+            System.out.printf("  %-12s множитель налога: %.1f%n",
+                    t.getDisplayName(), t.getTaxMultiplier());
+        }
+        System.out.println("По имени: " +
+                VehicleType.fromDisplayName("Грузовик"));
+
+        System.out.println("\nТопливо:");
+        for (FuelType f : FuelType.values()) {
+            System.out.printf("  %-10s %.1f руб/л  eco=%s%n",
+                    f.getDisplayName(), f.getPricePerLiter(), f.isEcoFriendly());
+        }
+
+        // Garages
+        Garage<Car> carGarage = new Garage<>("Легковые");
+        Garage<Truck> truckGarage = new Garage<>("Грузовые");
+
+        carGarage.add(new Car("Toyota Camry", 2021, FuelType.PETROL));
+        carGarage.add(new Car("VW Passat", 2019, FuelType.DIESEL));
+
+        truckGarage.add(new Truck("Volvo FH", 2018, FuelType.DIESEL, 20000));
+        truckGarage.add(new Truck("MAN TGX", 2020, FuelType.DIESEL, 25000));
+
+        carGarage.printReport();
+        truckGarage.printReport();
+
+        // Generic-поиск по enum
+        System.out.println("\nМашины на бензине в гараже:");
+        carGarage.findWhere(c -> c.getFuelType() == FuelType.PETROL)
+                .forEach(c -> System.out.println("  " + c.getBrand()));
+
+        // Суммарный налог
+        System.out.printf("%nНалог легковых (ставка 1000): %.0f руб%n",
+                carGarage.totalTax(1000));
+        System.out.printf("Налог грузовиков:              %.0f руб%n",
+                truckGarage.totalTax(1000));
 
         System.out.println();
     }
