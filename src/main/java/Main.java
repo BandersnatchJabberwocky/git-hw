@@ -12,6 +12,8 @@ import main.java.vehicle.VehicleType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
@@ -26,6 +28,7 @@ public class Main {
         task22();
         task23();
         task24();
+        task25();
     }
 
     /**
@@ -361,5 +364,48 @@ public class Main {
 
         int notFound = list.removeAll("масло");
         System.out.println("Удалено вхождений 'масло': " + notFound);
+
+        System.out.println();
+    }
+
+    /**
+     * 1. Создать Iterator — удаление чётных чисел <br>
+     * 2. Из List<List<String>> получить плоский List<String> без дубликатов, отсортированный по длине
+     */
+    public static void task25() {
+        // 1. Создать Iterator — удаление чётных чисел
+        List<Integer> numbers = new ArrayList<>(List.of(
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20
+        ));
+        System.out.println("Исходный список: " + numbers);
+
+        // Удаляем чётные через Iterator
+        Iterator<Integer> it = numbers.iterator();
+        while (it.hasNext()) {
+            Integer n = it.next();
+            if (n % 2 == 0) {
+                it.remove();   // безопасное удаление во время итерации
+            }
+        }
+
+        System.out.println("Без чётных:      " + numbers);
+
+        // 2. Из List<List<String>> получить плоский List<String> без дубликатов, отсортированный по длине
+        List<List<String>> nested = List.of(
+                List.of("apple", "fig", "banana"),
+                List.of("kiwi", "apple", "cherry"),
+                List.of("fig", "plum", "banana", "date")
+        );
+        System.out.println("Исходный: " + nested);
+
+        // Stream API
+        List<String> flat = nested.stream()
+                .flatMap(List::stream)                         // 1. разворачиваем
+                .distinct()                                     // 2. убираем дубликаты
+                .sorted(Comparator.comparingInt(String::length) // 3. по длине
+                        .thenComparing(Comparator.naturalOrder())) // при равенстве — алфавит
+                .toList();
+
+        System.out.println("Плоский:  " + flat);
     }
 }
