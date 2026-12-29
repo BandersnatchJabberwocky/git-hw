@@ -10,7 +10,9 @@ import main.java.vehicle.Truck;
 import main.java.vehicle.Vehicle;
 import main.java.vehicle.VehicleType;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 public class Main {
@@ -23,6 +25,7 @@ public class Main {
         task20_21();
         task22();
         task23();
+        task24();
     }
 
     /**
@@ -330,5 +333,33 @@ public class Main {
         SafeCalculator.start();
 
         System.out.println();
+    }
+
+    /**
+     * ArrayList — список покупок.
+     * Добавить метод, который удаляет все вхождения заданного элемента.
+     */
+    public static void task24() {
+        ShoppingList list = new ShoppingList();
+
+        list.add("молоко");
+        list.add("хлеб");
+        list.add("молоко");
+        list.add("яйца");
+        list.add("молоко");
+        list.add("сыр");
+        list.add("хлеб");
+
+        System.out.println("Исходный список:");
+        list.print();
+
+        int removed = list.removeAll("молоко");
+        System.out.println("Удалено вхождений 'молоко': " + removed);
+
+        System.out.println("После удаления:");
+        list.print();
+
+        int notFound = list.removeAll("масло");
+        System.out.println("Удалено вхождений 'масло': " + notFound);
     }
 }
